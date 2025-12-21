@@ -9,16 +9,19 @@
   </head>
 
   <body style="margin:0; overflow:hidden;">
-    <a-scene embedded arjs
-             renderer="logarithmicDepthBuffer: true;">
+    <a-scene embedded arjs>
 
       <a-marker preset="hiro">
-        <a-plane src="ar.gif"
-                 transparent="true"
-                 width="1.5"
-                 height="1.5"
-                 rotation="-90 0 0">
-        </a-plane>
+        <a-video
+          src="ar.webm"
+          width="1.5"
+          height="1.5"
+          rotation="-90 0 0"
+          autoplay
+          loop
+          muted
+          playsinline>
+        </a-video>
       </a-marker>
 
       <a-entity camera></a-entity>
