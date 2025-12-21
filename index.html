@@ -12,16 +12,12 @@
     <a-scene embedded arjs
              renderer="logarithmicDepthBuffer: true;">
 
-      <a-assets>
-        <img id="gif" src="ar.gif">
-      </a-assets>
-
       <a-marker preset="hiro">
-        <a-plane src="#gif"
+        <a-plane src="ar.gif"
                  transparent="true"
                  width="1.5"
                  height="1.5"
-                 position="0 0 0">
+                 rotation="-90 0 0">
         </a-plane>
       </a-marker>
 
