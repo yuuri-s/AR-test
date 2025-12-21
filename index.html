@@ -12,32 +12,35 @@
 
 <a-scene embedded arjs>
 
-  <a-marker preset="hiro" id="marker">
-    <a-video
-      id="video"
-      src="ar.webm"
+  <a-marker preset="hiro">
+    <a-plane
+      id="animPlane"
       width="1.5"
       height="1.5"
       rotation="-90 0 0"
-      muted
-      playsinline>
-    </a-video>
+      material="transparent:true; src: frames/frame_001.png">
+    </a-plane>
   </a-marker>
 
   <a-entity camera></a-entity>
 </a-scene>
 
 <script>
-const marker = document.querySelector('#marker');
-const video = document.querySelector('#video');
+const totalFrames = 30;   // PNG枚数
+const fps = 12;           // 再生速度
+let current = 1;
 
-marker.addEventListener('markerFound', () => {
-  video.play();
-});
+setInterval(() => {
+  current++;
+  if (current > totalFrames) current = 1;
 
-marker.addEventListener('markerLost', () => {
-  video.pause();
-});
+  const frame = String(current).padStart(4, '0');
+  const src = `frames/frame_${frame}.png`;
+
+  document.querySelector('#animPlane')
+    .setAttribute('material', 'src', src);
+
+}, 1000 / fps);
 </script>
 
 </body>
