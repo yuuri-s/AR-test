@@ -8,40 +8,49 @@
   <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
 
   <script>
-    AFRAME.registerComponent('png-sequence', {
-      schema: {
-        total: {default: 50},
-        interval: {default: 100}
-      },
-      init: function () {
-        this.frame = 1;
-        this.lastTime = 0;
-      },
-      tick: function (time) {
-        if (time - this.lastTime < this.data.interval) return;
-        this.lastTime = time;
+  AFRAME.registerComponent('keep-visible', {
+    init: function () {
+      const marker = document.querySelector('#marker');
+      const content = document.querySelector('#content');
 
-        const num = String(this.frame).padStart(3, '0');
-        this.el.setAttribute('material', 'src', `frames/frame_${num}.png`);
+      marker.addEventListener('markerFound', () => {
+        content.object3D.visible = true;
+      });
 
-        this.frame++;
-        if (this.frame > this.data.total) this.frame = 1;
-      }
-    });
+      marker.addEventListener('markerLost', () => {
+        // 消さないだけ
+        content.object3D.visible = true;
+      });
+    }
+  });
   </script>
+
 </head>
 
 <body style="margin:0; overflow:hidden;">
   <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
-    <a-marker preset="hiro">
-      <a-plane
-        png-sequence
-        height="1.5"
-        width="0.825"
-        rotation="-90 0 0"
-        material="transparent: true;">
+    <a-marker
+      preset="hiro"
+      emitevents="true"
+      id="marker">
+
+        <a-plane
+          id="content"
+          keep-visible
+          png-sequence
+          height="1.5"
+          width="0.825"
+          rotation="-90 0 0"
+          material="
+            shader: flat;
+            transparent: true;
+            alphaTest: 0.01;
+            depthWrite: false;
+          ">
       </a-plane>
-    </a-marker>
+
+</a-marker>
+
 
     <a-entity camera></a-entity>
   </a-scene>
